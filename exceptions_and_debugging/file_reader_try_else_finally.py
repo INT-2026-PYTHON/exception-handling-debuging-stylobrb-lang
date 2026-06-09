@@ -124,3 +124,35 @@ Explanation:
 =================================================
 
 """
+def read_number(path):
+    lines_read = 0
+    total = 0.0
+    f = None
+    try:
+        f = open(path, "r")
+        lines = f.readlines()
+        for line in lines:
+            total += float(line.strip())
+            lines_read +=1
+
+    except FileNotFoundError:
+        return('error', f'File Not Found: {path}', lines_read)
+    except PermissionError:
+        return('error', f'Permission denied: {path}', lines_read)
+    except ValueError:
+        return('error', f'Invalid number found after {lines_read} lines', lines_read)
+    except Exception as e:
+        return ('error',str(e), lines_read)
+    else:
+        return ('ok', total, lines_read)
+    finally:
+        print("Done Reading")
+        if f:
+            f.close()
+
+with open("numbers.txt", "w") as f:
+    f.write("10\n20\n30\n")
+
+print(read_number("numbers.txt"))    
+                
+    
